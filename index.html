@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPA Practical Repository - XAML Downloads</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
+        }
+        .accordion-content.active {
+            max-height: 2500px;
+            padding-bottom: 2rem;
+        }
+        .rotate-icon {
+            transition: transform 0.3s ease;
+        }
+        .active .rotate-icon {
+            transform: rotate(180deg);
+        }
+        .btn-animation {
+            transition: all 0.2s ease;
+        }
+        .btn-animation:active {
+            transform: scale(0.95);
+        }
+        .copy-success {
+            background-color: #059669 !important; /* emerald-600 */
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 antialiased">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-indigo-700 to-purple-800 text-white py-12 shadow-xl">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-3 tracking-tight">RPA Practical Repository</h1>
+            <p class="text-indigo-100 text-lg opacity-90 max-w-2xl mx-auto italic">Journal & Automated XAML Workflow Collection</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12 max-w-5xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-800">Experiment Journal</h2>
+                <p class="text-slate-500">View detailed implementation steps and download source XAML workflows.</p>
+            </div>
+            <div class="hidden md:flex items-center space-x-2 bg-white px-4 py-2 rounded-full shadow-sm border border-slate-200">
+                <span class="w-3 h-3 bg-indigo-500 rounded-full animate-pulse"></span>
+                <span class="text-xs font-bold text-slate-600 uppercase tracking-widest">v2.1 Full Steps</span>
+            </div>
+        </div>
+
+        <!-- Practicals List -->
+        <div id="practicals-list" class="space-y-4">
+            <!-- Dynamic Content -->
+        </div>
+    </main>
+
+    <footer class="py-12 bg-white text-center text-slate-400 border-t border-slate-200">
+        <p class="font-bold text-slate-500 mb-1">T.Y. B.Sc. IT - Robotic Process Automation</p>
+        <p class="text-xs">Practicals Journal Digital Edition</p>
+    </footer>
+
+    <script>
+        const wrapXaml = (content) => `
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Sequence sap:VirtualizedContainerService.HintSize="400,300">
+    ${content}
+  </Sequence>
+</Activity>`.trim();
+
+        const practicals = [
+            {
+                id: 1,
+                title: "Implementation of 'Hello World'",
+                filename: "pract1.xaml",
+                aim: "To design and implement a basic UiPath workflow to display a \"Hello World\" message using a Message Box activity.",
+                steps: [
+                    "Open a UiPath studio.",
+                    "Select blank process and give a name to create a project.",
+                    "Click on open main workflow.",
+                    "In activity panel search sequence and select sequence and drop in main workflow.",
+                    "Now search for message box and select message box and drop in main workflow.",
+                    "In message box type \"Hello World\".",
+                    "Click on debug file and select run file."
+                ],
+                xaml: wrapXaml('<ui:MessageBox Text="[&quot;Hello World&quot;]" />')
+            },
+            {
+                id: 2,
+                title: "Automation of System Maintenance: Emptying Recycle Bin",
+                filename: "pract2.xaml",
+                aim: "To automate the system maintenance task of clearing the Windows Recycle Bin using the Empty Recycle Bin activity.",
+                steps: [
+                    "Open UiPath studio, select blank process and give a name to your project.",
+                    "Click on open main workflow.",
+                    "In the activity panel, search for Sequence and drop it in the main workflow.",
+                    "Search for the Start Process activity in the activities panel and drag it inside the sequence.",
+                    "Click on the Start Process activity. In its Properties panel on the right, type \"powershell.exe\" into the FileName field (make sure to include the quotes).",
+                    "In the Arguments field of the Properties panel, type \"-command Clear-RecycleBin -Confirm:$false\".",
+                    "Search for the Message Box activity in the activities panel and drag it into the sequence, placing it exactly below the Start Process activity.",
+                    "Click on the Message Box and in the text field, type \"The Recycle Bin is now empty.\"",
+                    "Click on debug file and select run file."
+                ],
+                xaml: wrapXaml('<ui:StartProcess Arguments="-command Clear-RecycleBin -Confirm:$false" FileName="powershell.exe" /><ui:MessageBox Text="[&quot;The Recycle Bin is now empty.&quot;]" />')
+            },
+            {
+                id: 3,
+                title: "Conditional Logic: Odd or Even",
+                filename: "pract3.xaml",
+                aim: "To develop a workflow that accepts an integer input from the user and uses an If condition to determine if the number is odd or even.",
+                steps: [
+                    "Open UiPath studio and click on process give name to your project.",
+                    "Click on Open main workflow. Drag and drop a Sequence from activities panel.",
+                    "Create an integer variable named \"num\" in the variables panel.",
+                    "Drag and drop an Input Dialog box. Enter the label as \"Enter a number\" and assign the output to the variable \"num\".",
+                    "Drag and drop an If activity below the input dialog box.",
+                    "In the condition field of the If activity, type \"num Mod 2 = 0\".",
+                    "In the Then block, drag and drop a message box and type \"Number is Even\".",
+                    "In the Else block, drag and drop a message box and type \"Number is Odd\".",
+                    "Click on debug file and select run file."
+                ],
+                xaml: wrapXaml('<ui:InputDialog Label="Enter a number" Result="[num]" /><If Condition="[num Mod 2 = 0]"><If.Then><ui:MessageBox Text="[&quot;Number is Even&quot;]" /></If.Then><If.Else><ui:MessageBox Text="[&quot;Number is Odd&quot;]" /></If.Else></If>')
+            },
+            {
+                id: 4,
+                title: "Looping and Timers: 1 to 10 with Delay",
+                filename: "pract4.xaml",
+                aim: "To create a sequence that prints numbers from 1 to 10 in the Output panel using a While loop and incorporates a Delay activity of 1 second between each number.",
+                steps: [
+                    "Open UiPath studio and create a blank project.",
+                    "Click on open main workflow and drop a Sequence from the activities panel.",
+                    "Create an integer variable named \"counter\" and set its default value to 1 in the variables panel.",
+                    "Drag and drop a While loop activity. Set the condition to \"counter <= 10\".",
+                    "Inside the Body of the While loop, drag and drop a Write Line activity and type \"counter.ToString\".",
+                    "Drag and drop a Delay activity below the Write Line. In the properties panel, set the Duration to 00:00:01 (for a 1-second delay).",
+                    "Drag and drop an Assign activity below the delay. Assign \"counter\" = \"counter + 1\"",
+                    "Click on debug file and select run file."
+                ],
+                xaml: wrapXaml('<ui:InterruptibleWhile Condition="[counter &lt;= 10]"><Sequence><ui:WriteLine Text="[counter.ToString]" /><Delay Duration="00:00:01" /><Assign To="[counter]" Value="[counter + 1]" /></Sequence></ui:InterruptibleWhile>')
+            },
+            {
+                id: 5,
+                title: "Array Manipulation: Count Cities starting with 'A'",
+                filename: "pract5.xaml",
+                aim: "To iterate through a String Array (e.g., {\"Agra\", \"Mumbai\", \"Ahmedabad\", \"Delhi\"}) and count the total number of cities that start with the letter 'A'.",
+                steps: [
+                    "Open UiPath studio and create a blank project.",
+                    "Click on open main workflow and drop a Sequence activity.",
+                    "Create an Array of Strings variable named \"cityArray\" and set its default value to {\"Agra\", \"Mumbai\", \"Ahmedabad\", \"Delhi\"}.",
+                    "Create an integer variable named \"count\" and set its default value to 0.",
+                    "Drag and drop a For Each activity. In the properties panel, set TypeArgument to String and enter \"cityArray\" in the Values field.",
+                    "Inside the body of For Each, drag and drop an If activity. Set the condition to item.StartsWith(\"A\").",
+                    "Inside the Then section, drag an Assign activity and set \"count\" = \"count + 1\"",
+                    "Outside the For Each loop, drag a Message Box and type \"Total cities starting with A: \" + count.ToString()",
+                    "Click on debug file and select run file."
+                ],
+                xaml: wrapXaml('<ui:ForEach x:TypeArguments="x:String" Values="[cityArray]"><If Condition="[item.StartsWith(&quot;A&quot;)]"><If.Then><Assign To="[count]" Value="[count + 1]" /></If.Then></If></ui:ForEach>')
+            },
+            {
+                id: 6,
+                title: "Flowchart: Largest of Three Numbers",
+                filename: "pract6.xaml",
+                aim: "To utilize a Flowchart structure to compare three numerical inputs and identify the largest number among them using Flow Decision nodes.",
+                steps: [
+                    "Open UiPath studio and select blank process to create a project.",
+                    "Click on open main workflow. Drag and drop Flowchart from activities panel.",
+                    "Create three integer variables named \"num1\", \"num2\", and \"num3\".",
+                    "Drag and drop three Input Dialog boxes to accept values from the user and assign them to the respective variables.",
+                    "Drag and drop a Flow Decision activity. In the condition field, type num1 > num2 And num1 > num3.",
+                    "Connect the True branch to a Message Box and type \"num1 is largest\".",
+                    "Connect the False branch to a second Flow Decision activity with the condition num2 > num3.",
+                    "Connect the True branch of the second decision to a Message Box displaying \"num2 is largest\", and the False branch to a Message Box displaying \"num3 is largest\".",
+                    "Click on debug file and select run file."
+                ],
+                xaml: '<Flowchart><FlowDecision Condition="[num1 &gt; num2 And num1 &gt; num3]" /></Flowchart>'
+            },
+            {
+                id: 7,
+                title: "Collection Iteration: For Each Activity",
+                filename: "pract7.xaml",
+                aim: "To utilize a Flowchart structure to compare three numerical inputs and identify the largest number among them using Flow Decision nodes.",
+                steps: [
+                    "Open UiPath studio, select blank process, and give a name to your project.",
+                    "Click on open main workflow. Drag and drop a Sequence from the activities panel.",
+                    "Create an Array of Strings variable named \"itemsArray\" and set its default value to {\"Apple\", \"Banana\", \"Cherry\"}.",
+                    "Drag and drop a For Each activity. In the properties panel, set the TypeArgument to String and enter \"itemsArray\" in the Values field.",
+                    "Inside the Body of the For Each activity, drag and drop a Message Box.",
+                    "In the text field of the Message Box, type item.ToString.",
+                    "Click on debug file and select run file."
+                ],
+                xaml: wrapXaml('<ui:ForEach x:TypeArguments="x:String" Values="[itemsArray]"><ui:MessageBox Text="[item.ToString()]" /></ui:ForEach>')
+            },
+            {
+                id: 8,
+                title: "Control Flow: Switch-Case Day of Week",
+                filename: "pract8.xaml",
+                aim: "To implement a Switch activity that takes a number (1-7) as input and displays the corresponding day of the week.",
+                steps: [
+                    "Open UiPath studio and create a blank project.",
+                    "Click on open main workflow and drag and drop a Sequence from the activities panel.",
+                    "Create an integer variable named \"dayNumber\".",
+                    "Drag and drop an Input Dialog box. Set the label to \"Enter a number between 1 and 7\" and assign the output to \"dayNumber\".",
+                    "Drag and drop a Switch activity. In the Expression field, enter \"dayNumber\" and set the TypeArgument property to Int32.",
+                    "Add cases for numbers 1 through 7. Inside Case 1, drag a Message Box and type \"Monday\". Inside Case 2, type \"Tuesday\", and so on up to Case 7 (\"Sunday\").",
+                    "In the Default section, drag a Message Box and type \"Invalid Input\".",
+                    "Click on debug file and select run file."
+                ],
+                xaml: wrapXaml('<ui:Switch x:TypeArguments="x:Int32" Expression="[dayNumber]"><ui:MessageBox x:Key="1" Text="[&quot;Monday&quot;]" /></ui:Switch>')
+            },
+            {
+                id: 9,
+                title: "Clipboard Management: Copy/Paste",
+                filename: "pract9.xaml",
+                aim: "To automate data handling by using Copy to Clipboard and Get from Clipboard activities to manage system clipboard contents.",
+                steps: [
+                    "Open UiPath studio and create a blank project.",
+                    "Click on open main workflow and drag and drop a Sequence.",
+                    "Create a String variable named \"clipboardData\".",
+                    "Drag and drop a Set To Clipboard activity and enter the text \"Hello from RPA!\".",
+                    "Drag and drop a Get From Clipboard activity below it, and assign its output to the variable \"clipboardData\".",
+                    "Drag and drop a Message Box activity and type \"clipboardData\" in the text field to display the copied text.",
+                    "Click on debug file and select run file."
+                ],
+                xaml: wrapXaml('<ui:SetToClipboard Text="[&quot;Hello from RPA!&quot;]" /><ui:GetFromClipboard Result="[clipboardData]" /><ui:MessageBox Text="[clipboardData]" />')
+            },
+            {
+                id: 10,
+                title: "Excel Automation: Read and Write Cell",
+                filename: "pract10.xaml",
+                aim: "To automate Excel interactions by using the Write Cell activity to insert data and the Read Cell activity to retrieve data from a specific cell in a .xlsx file.",
+                steps: [
+                    "Open UiPath studio and create a blank project. Make sure the Excel activities package is installed.",
+                    "Click on open main workflow and drag and drop a Sequence.",
+                    "Drag and drop an Excel Application Scope activity and provide the file path of your Excel file in double quotes.",
+                    "Inside the Do sequence of the scope, drag and drop a Write Cell activity. Set Sheet Name to \"Sheet2\", Range to \"A1\", and Value to \"Test Data\".",
+                    "Create a String variable named \"cellValue\".",
+                    "Drag and drop a Read Cell activity. Set Sheet Name to \"Sheet2\", Range to \"A1\", and assign the output to \"cellValue\".",
+                    "Drag and drop a Message Box and type \"cellValue\" to display the read data.",
+                    "Click on debug file and select run file."
+                ],
+                xaml: wrapXaml('<ui:ExcelApplicationScope WorkbookPath="C:\\path\\to\\file.xlsx"><Sequence><ui:ExcelWriteCell Cell="A1" SheetName="Sheet2" Text="Test Data" /><ui:ExcelReadCell Cell="A1" SheetName="Sheet2" Result="[cellValue]" /><ui:MessageBox Text="[cellValue]" /></Sequence></ui:ExcelApplicationScope>')
+            },
+            {
+                id: 11,
+                title: "Excel Range Operations: Read/Write Range",
+                filename: "pract11.xaml",
+                aim: "To perform bulk data operations by using Read Range and Write Range activities to transfer entire sets of data between a DataTable and an Excel spreadsheet.",
+                steps: [
+                    "Open UiPath studio and create a blank project.",
+                    "Click on open main workflow and drag and drop a Sequence.",
+                    "Create a DataTable variable named \"dt_ExtractedData\".",
+                    "Drag and drop an Excel Application Scope and provide the file path of the source Excel file.",
+                    "Inside the scope, drag and drop a Read Range activity. Set Sheet Name to \"Sheet1\", leave the Range empty (to read the entire table), and assign the output to \"dt_ExtractedData\".",
+                    "Drag and drop a second Excel Application Scope and provide a path for the destination Excel file.",
+                    "Inside the second scope, drag and drop a Write Range activity. Set Sheet Name to \"Sheet2\", starting cell to \"A1\", and use \"dt_ExtractedData\" as the DataTable input. Ensure \"Add Headers\" is checked in properties.",
+                    "Click on debug file and select run file."
+                ],
+                xaml: wrapXaml('<ui:ExcelReadRange DataTable="[dt_ExtractedData]" SheetName="Sheet1" /><ui:ExcelWriteRange AddHeaders="True" DataTable="[dt_ExtractedData]" SheetName="Sheet2" StartingCell="A1" />')
+            }
+        ];
+
+        function copyDocumentation(id, btn) {
+            const p = practicals.find(x => x.id === id);
+            const text = `PRACTICAL ${p.id}: ${p.title}\nFILE: ${p.filename}\n\nAIM:\n${p.aim}\n\nSTEPS:\n${p.steps.map((s, i) => `Step ${i + 1}: ${s}`).join('\n')}`;
+            
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                document.execCommand('copy');
+                const original = btn.innerHTML;
+                btn.innerHTML = `<i class="fa-solid fa-check"></i> <span>Copied!</span>`;
+                btn.classList.add('copy-success');
+                setTimeout(() => {
+                    btn.innerHTML = original;
+                    btn.classList.remove('copy-success');
+                }, 2000);
+            } catch (err) { console.error(err); }
+            document.body.removeChild(textarea);
+        }
+
+        function downloadXaml(id) {
+            const p = practicals.find(x => x.id === id);
+            const blob = new Blob([p.xaml], { type: 'application/xml' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = p.filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+
+        function toggleAccordion(btn) {
+            const content = btn.nextElementSibling;
+            const parent = btn.parentElement;
+            
+            document.querySelectorAll('.accordion-content').forEach(el => {
+                if (el !== content) {
+                    el.classList.remove('active');
+                    el.parentElement.classList.remove('active');
+                }
+            });
+
+            content.classList.toggle('active');
+            parent.classList.toggle('active');
+        }
+
+        function render() {
+            const list = document.getElementById('practicals-list');
+            practicals.forEach(p => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden transition-all duration-300 hover:shadow-md";
+                
+                card.innerHTML = `
+                    <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between px-6 py-5 text-left bg-white hover:bg-slate-50 transition-colors">
+                        <div class="flex items-center space-x-5">
+                            <span class="flex-shrink-0 w-12 h-12 bg-slate-900 text-white rounded-xl flex items-center justify-center font-black text-lg">
+                                ${p.id}
+                            </span>
+                            <div>
+                                <h3 class="font-bold text-slate-800 tracking-tight">pract-${p.id}</h3>
+                                <p class="text-xs text-slate-400 font-bold uppercase tracking-widest mt-0.5">${p.title}</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-slate-300 rotate-icon"></i>
+                    </button>
+                    <div class="accordion-content px-8">
+                        <div class="pt-6 border-t border-slate-100">
+                            <div class="grid md:grid-cols-2 gap-10">
+                                <div>
+                                    <div class="mb-6">
+                                        <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-500 mb-3">Objective</h4>
+                                        <div class="p-4 bg-indigo-50/50 rounded-xl border border-indigo-100/50">
+                                            <p class="text-sm text-slate-700 leading-relaxed italic">"${p.aim}"</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="space-y-4">
+                                        <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-500 mb-2">Workflow Source</h4>
+                                        <div class="flex flex-col space-y-3">
+                                            <div class="flex items-center justify-between bg-slate-50 p-3 rounded-lg border border-dashed border-slate-300">
+                                                <span class="text-[10px] font-mono text-slate-500">${p.filename}</span>
+                                                <span class="text-[10px] bg-indigo-100 text-indigo-600 px-2 py-0.5 rounded font-bold">XAML</span>
+                                            </div>
+                                            <div class="flex flex-wrap gap-2">
+                                                <button onclick="copyDocumentation(${p.id}, this)" class="btn-animation flex-1 inline-flex items-center justify-center space-x-2 bg-slate-800 text-white py-3 rounded-xl text-xs font-bold shadow-md shadow-slate-200">
+                                                    <i class="fa-solid fa-copy"></i>
+                                                    <span>Journal Text</span>
+                                                </button>
+                                                <button onclick="downloadXaml(${p.id})" class="btn-animation flex-1 inline-flex items-center justify-center space-x-2 bg-indigo-600 text-white py-3 rounded-xl text-xs font-bold shadow-md shadow-indigo-100">
+                                                    <i class="fa-solid fa-download"></i>
+                                                    <span>Get XAML</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-500 mb-4">Procedure</h4>
+                                    <ul class="space-y-3">
+                                        ${p.steps.map((step, i) => `
+                                            <li class="flex items-start space-x-3 group">
+                                                <span class="mt-1 flex-shrink-0 w-5 h-5 rounded-lg bg-slate-100 text-[10px] flex items-center justify-center font-bold text-slate-400 border border-slate-200 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-indigo-600 transition-colors">${i + 1}</span>
+                                                <span class="text-sm text-slate-600 leading-snug">Step ${i + 1}: ${step}</span>
+                                            </li>
+                                        `).join('')}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        window.onload = render;
+    </script>
+</body>
+</html>
